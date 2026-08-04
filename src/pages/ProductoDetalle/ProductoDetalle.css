@@ -1,0 +1,58 @@
+.detalle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* dos columnas iguales: imagen | info */
+  gap: var(--space-xl);
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+  align-items: start;   /* cada columna arranca arriba, sin estirarse */
+}
+ 
+.detalle-imagen {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  object-fit: cover;   /* llena su espacio sin deformarse */
+}
+ 
+.detalle-info {
+  display: flex;
+  flex-direction: column;    /* la info apilada verticalmente */
+  gap: var(--space-md);      /* separación pareja entre cada dato */
+  align-items: flex-start;   /* que el badge y el precio no se estiren */
+}
+ 
+.detalle-nombre {
+  font-size: var(--text-2xl);
+  color: var(--color-primary);
+}
+
+.detalle-volver {
+  font-size: var(--text-md);
+  color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: white;
+  border-radius: 10px;
+  text-align: center;
+  width: 190px;
+  text-decoration: none;
+}
+ 
+.detalle-descripcion {
+  font-size: var(--text-md);
+  color: var(--color-text-soft);
+}
+ 
+.detalle-mensaje {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  font-size: var(--text-lg);
+  color: var(--color-text-soft);
+}
+ 
+/* en pantallas chicas, una sola columna (imagen arriba, info abajo) */
+@media (max-width: 700px) {
+  .detalle {
+    grid-template-columns: 1fr;
+  }
+}
